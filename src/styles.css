@@ -312,3 +312,8 @@ html{scroll-behavior:smooth}
 /* v5: titles line up at the top */
 .pk-card{align-content:start}
 .pk-step{align-content:start;align-items:start}
+
+/* WhatsApp button above the contact form */
+.pk-wa{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:4px}
+.pk-btn--wa{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#0B1F12;border:0}
+.pk-btn--wa:hover{background:#1EBE5A}
