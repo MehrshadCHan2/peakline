@@ -330,6 +330,38 @@ html{scroll-behavior:smooth}
 .pk-card{align-content:start}
 .pk-step{align-content:start;align-items:start}
 
+/* WhatsApp button above the contact form */
+.pk-wa{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:4px}
+.pk-btn--wa{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#0B1F12;border:0}
+.pk-btn--wa:hover{background:#1EBE5A}
+
+/* v6: the ad under the hero */
+.pk-reelband{background:#0B0F17;padding-block:0 40px}
+.pk-reelband-video{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.pk-reelband-video video{display:block;width:100%;height:100%;object-fit:cover}
+.pk-sound{position:absolute;right:12px;bottom:12px;padding:8px 14px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#0E1A2B;font:600 14px/1 inherit;cursor:pointer}
+.pk-reelband-cap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px;color:rgba(255,255,255,.8);font-size:15px}
+.pk-reelband-cap .pk-adlabel{color:#fff;border-color:rgba(255,255,255,.35)}
+/* v6: from idea to final ad */
+.pk-make{margin-top:8px}
+.pk-make-head{margin-bottom:20px;max-width:640px}
+.pk-make-head .pk-h3{font-size:clamp(1.4rem,1.1rem + 1.2cqi,1.9rem);margin-bottom:6px}
+.pk-make-steps{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+@container (min-width:640px){.pk-make-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (min-width:1024px){.pk-make-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pk-make-step{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-content:start;padding:18px;border-radius:16px;background:#fff;border:1px solid var(--line-soft)}
+.pk-make-step .pk-step-n{width:36px;height:36px;font-size:15px;border-radius:10px}
+.pk-make-step h4{margin:0 0 4px;font-size:17px;font-weight:600;color:var(--ink)}
+.pk-make-step p{margin:0;font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.pk-make-step>img,.pk-make-imgs{grid-column:1 / -1}
+.pk-make-step img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--line-soft)}
+.pk-make-imgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pk-make-imgs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pk-make-imgs img{aspect-ratio:1/1}
+.pk-make-imgs--3 img{aspect-ratio:4/3}
+.pk-make-step small{grid-column:1 / -1;font-size:12.5px;color:var(--ink-2)}
+.pk-make-step--text{align-content:start}
+
 </style>
 </head>
 <body>
