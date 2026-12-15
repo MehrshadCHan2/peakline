@@ -154,7 +154,7 @@
 <form class="pk-form" id="product-form" novalidate>
 <div class="pk-field"><label for="pf-name">Name</label><input id="pf-name" name="name" required autocomplete="name"></div>
 <div class="pk-field"><label for="pf-email">Email</label><input id="pf-email" name="email" type="email" required autocomplete="email" inputmode="email"></div>
-<div class="pk-field pk-field--wide"><label for="pf-product">Product link</label><input id="pf-product" name="product" type="url" required placeholder="https://" inputmode="url"></div>
+<div class="pk-field pk-field--wide"><label for="pf-product">Product link</label><input id="pf-product" name="product" type="text" required data-link autocapitalize="off" spellcheck="false" placeholder="https://" inputmode="url"></div>
 <div class="pk-field pk-field--wide"><label for="pf-need">What you need <span>(optional)</span></label><input id="pf-need" name="need" maxlength="300" placeholder="An ad, a product video, a scene…"></div>
 <div class="pk-hp" aria-hidden="true"><label for="pf-hp">Leave this empty</label><input id="pf-hp" name="_honey" tabindex="-1" autocomplete="off"></div>
 <div class="pk-field--wide pk-form-foot"><button class="pk-btn pk-btn--blue" type="submit">Send my product</button><p class="pk-form-msg" role="status" aria-live="polite"></p></div>
@@ -167,7 +167,9 @@
   f.addEventListener('submit',function(ev){
     ev.preventDefault();
     if(f._honey && f._honey.value){return;}
-    if(!f.checkValidity()){f.reportValidity();msg.textContent='Please fill in the fields above.';return;}
+    var links=f.querySelectorAll('[data-link]');for(var i=0;i<links.length;i++){var v=links[i].value.trim();if(v&&!/^https?:\/\//i.test(v)){links[i].value='https://'+v;}}
+    var bad=[].filter.call(f.querySelectorAll('[required]'),function(el){var v=el.value.trim();return !v||(el.hasAttribute('data-link')&&!/[^\s.]\.[a-z]{2,}/i.test(v))||(el.type==='email'&&!el.checkValidity());})[0];
+    if(bad){var lab=f.querySelector('label[for="'+bad.id+'"]');msg.textContent=(bad.value.trim()?'Please check: ':'Please fill in: ')+(lab?lab.firstChild.textContent.trim():'this field')+'.';bad.focus();return;}
     var d={}; new FormData(f).forEach(function(v,k){d[k]=String(v).trim();});
     delete d._honey;
     d._subject='Product request \u00b7 '+d.name; d._replyto=d.email; d._template='table'; d._captcha='false';

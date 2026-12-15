@@ -403,8 +403,8 @@ html{scroll-behavior:smooth}
 <form class="pk-form" id="sample-form" novalidate>
 <div class="pk-field"><label for="sf-name">Name</label><input id="sf-name" name="name" required autocomplete="name"></div>
 <div class="pk-field"><label for="sf-email">Email</label><input id="sf-email" name="email" type="email" required autocomplete="email" inputmode="email"></div>
-<div class="pk-field pk-field--wide"><label for="sf-channel">Your channel or account link</label><input id="sf-channel" name="channel" type="url" required placeholder="https://youtube.com/@yourchannel" inputmode="url"></div>
-<div class="pk-field pk-field--wide"><label for="sf-video">One video you&rsquo;ve already published that you&rsquo;d like re-edited</label><input id="sf-video" name="video" type="url" required placeholder="Link to the video" inputmode="url"></div>
+<div class="pk-field pk-field--wide"><label for="sf-channel">Your channel or account link</label><input id="sf-channel" name="channel" type="text" required data-link autocapitalize="off" spellcheck="false" placeholder="https://youtube.com/@yourchannel" inputmode="url"></div>
+<div class="pk-field pk-field--wide"><label for="sf-video">One video you&rsquo;ve already published that you&rsquo;d like re-edited</label><input id="sf-video" name="video" type="text" required data-link autocapitalize="off" spellcheck="false" placeholder="Link to the video" inputmode="url"></div>
 <div class="pk-field"><label for="sf-month">How many videos do you publish a month?</label><select id="sf-month" name="per_month" required><option value="">Choose</option><option>1&ndash;3</option><option>4&ndash;10</option><option>10+</option></select></div>
 <div class="pk-field"><label for="sf-budget">Budget per edited video</label><select id="sf-budget" name="budget" required><option value="">Choose</option><option>under $100</option><option>$100&ndash;300</option><option>$300&ndash;750</option><option>$750+</option><option>not sure yet</option></select></div>
 <div class="pk-field pk-field--wide"><label for="sf-notes">Anything else? <span>(optional)</span></label><input id="sf-notes" name="notes" maxlength="300"></div>
@@ -418,7 +418,9 @@ html{scroll-behavior:smooth}
   f.addEventListener('submit',function(ev){
     ev.preventDefault();
     if(f._honey && f._honey.value){return;}
-    if(!f.checkValidity()){f.reportValidity();msg.textContent='Please fill in the fields above.';return;}
+    var links=f.querySelectorAll('[data-link]');for(var i=0;i<links.length;i++){var v=links[i].value.trim();if(v&&!/^https?:\/\//i.test(v)){links[i].value='https://'+v;}}
+    var bad=[].filter.call(f.querySelectorAll('[required]'),function(el){var v=el.value.trim();return !v||(el.hasAttribute('data-link')&&!/[^\s.]\.[a-z]{2,}/i.test(v))||(el.type==='email'&&!el.checkValidity());})[0];
+    if(bad){var lab=f.querySelector('label[for="'+bad.id+'"]');msg.textContent=(bad.value.trim()?'Please check: ':'Please fill in: ')+(lab?lab.firstChild.textContent.trim():'this field')+'.';bad.focus();return;}
     var d={}; new FormData(f).forEach(function(v,k){d[k]=String(v).trim();});
     delete d._honey;
     d._subject='Sample request \u00b7 '+d.per_month+'/mo \u00b7 '+d.budget+' \u00b7 '+d.name;
