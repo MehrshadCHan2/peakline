@@ -105,6 +105,7 @@ def feature_block(ft, tag, credit):
 
 feature = feature_block(cfg.get("feature"), "On TV", " · made with a partner agency")
 yt_feature = feature_block(cfg.get("yt_feature"), "YouTube", "")
+pen_feature = feature_block(cfg.get("pen_feature"), "Own film", " · not made for or paid by any brand")
 
 stats = cfg["stats"][:3]
 stats_html = "\n".join(f'<div class="pk-stat"><b>{e(n)}</b><span>{e(l)}</span></div>' for n, l in stats)
@@ -156,7 +157,7 @@ rep = {
     "{{CSS}}": (SRC / "styles.css").read_text(encoding="utf-8"),
     "{{STATS}}": stats_html, "{{STATS_STYLE}}": stats_style,
     "{{HERO_REEL}}": hero_html, "{{DIRECT_CARDS}}": direct_cards, "{{NDIRECT}}": str(len(direct)), "{{HELLO_CARDS}}": hello_cards,"{{CHIPS}}": "\n".join(chips), "{{CARDS}}": cards, "{{MORE}}": more_html, "{{DRIVE}}": drive_html, "{{ABOUT_IMG}}": img(cfg.get("about_photo", "about.jpg")).replace('alt=""', 'alt="Mehrshad Javid"'), "{{LINKEDIN_URL}}": e(cfg.get("linkedin", "")), "{{NCARDS}}": str(sum(1 for c in cfg["clips"] if not c.get("more"))),
-    "{{BA_PAIR}}": pair, "{{FEATURE}}": feature, "{{YT_FEATURE}}": yt_feature, "{{CHECK}}": CHECK, "{{CROSS}}": CROSS, "{{PLUS}}": PLUS,
+    "{{BA_PAIR}}": pair, "{{FEATURE}}": feature, "{{YT_FEATURE}}": yt_feature, "{{PEN_FEATURE}}": pen_feature, "{{CHECK}}": CHECK, "{{CROSS}}": CROSS, "{{PLUS}}": PLUS,
     "{{TURN_OFFER}}": turn_offer, "{{TURN_STEP}}": turn_step,
     "{{LINKEDIN}}": linkedin, "{{PHONE}}": phone, "{{JS}}": JS.strip(),
 }

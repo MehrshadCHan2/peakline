@@ -179,5 +179,13 @@
     "title": "A cycling channel's aero explainer, re-edited",
     "text": "A 50-second re-edit of a podcast clip from a cycling YouTube channel: cleaner sound, readable captions, and AI visuals that show what the hosts explain.",
     "length": "0:50"
+  },
+  "pen_feature": {
+    "file": "sell-me-this-pen.mp4",
+    "poster": "sell-me-this-pen.jpg",
+    "label": "Own film · not made for a brand",
+    "title": "Sell me this pen",
+    "text": "A boss holds out a pen, and I sell it to him four ways: as something expensive, as a Christmas gift, for New Year's Eve and for Valentine's Day. Every shot is AI. I planned the shots in simple 3D first, generated them, then cut the film and designed the sound.",
+    "length": "0:35"
   }
 }
