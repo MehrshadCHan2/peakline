@@ -68,6 +68,9 @@ cards = "\n".join(card(c, tag_of(c)) for c in cfg["clips"] if not c.get("more"))
 direct = [dict(c, direct=True) for c in cfg.get("direct", [])]
 direct_cards = "\n".join(card(c, c["tag"]) for c in direct)
 by_file = {c["file"]: (c, c["tag"]) for c in direct}
+# /ole/ (hidden one-person pitch page, 2026-12-24): his sample + two of the direct shorts
+ole_sample = card({"file": "ole-strand.mp4", "poster": "ole-strand.jpg", "title": "Sample cut for Ole Strand"}, "Sample", meta=False, extra=" pk-poster--ole")
+ole_cards = "\n".join(card(c, c["tag"]) for c in direct if c.get("file") in ("charlotte.mp4", "pmp-storytelling.mp4"))
 by_file.update({c["file"]: (c, tag_of(c)) for c in cfg["clips"]})
 hello_cards = "\n".join(card(*by_file[f]) for f in cfg.get("hello", []) if f in by_file)
 extra = [c for c in cfg["clips"] if c.get("more")]
@@ -157,7 +160,7 @@ rep = {
     "{{CSS}}": (SRC / "styles.css").read_text(encoding="utf-8"),
     "{{STATS}}": stats_html, "{{STATS_STYLE}}": stats_style,
     "{{HERO_REEL}}": hero_html, "{{DIRECT_CARDS}}": direct_cards, "{{NDIRECT}}": str(len(direct)), "{{HELLO_CARDS}}": hello_cards,"{{CHIPS}}": "\n".join(chips), "{{CARDS}}": cards, "{{MORE}}": more_html, "{{DRIVE}}": drive_html, "{{ABOUT_IMG}}": img(cfg.get("about_photo", "about.jpg")).replace('alt=""', 'alt="Mehrshad Javid"'), "{{LINKEDIN_URL}}": e(cfg.get("linkedin", "")), "{{NCARDS}}": str(sum(1 for c in cfg["clips"] if not c.get("more"))),
-    "{{BA_PAIR}}": pair, "{{FEATURE}}": feature, "{{YT_FEATURE}}": yt_feature, "{{PEN_FEATURE}}": pen_feature, "{{CHECK}}": CHECK, "{{CROSS}}": CROSS, "{{PLUS}}": PLUS,
+    "{{BA_PAIR}}": pair, "{{FEATURE}}": feature, "{{YT_FEATURE}}": yt_feature, "{{PEN_FEATURE}}": pen_feature, "{{OLE_SAMPLE}}": ole_sample, "{{OLE_CARDS}}": ole_cards, "{{CHECK}}": CHECK, "{{CROSS}}": CROSS, "{{PLUS}}": PLUS,
     "{{TURN_OFFER}}": turn_offer, "{{TURN_STEP}}": turn_step,
     "{{LINKEDIN}}": linkedin, "{{PHONE}}": phone, "{{JS}}": JS.strip(),
 }
